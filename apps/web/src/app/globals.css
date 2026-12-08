@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Tokens white-label. Os valores reais vêm de /theme.css (configuração da escola);
+   os daqui são apenas o padrão. Nenhum componente usa cor fixa. */
+@theme {
+  --color-primary: #1c1a17;
+  --color-on-primary: #ffffff;
+  --color-secondary: #4a5568;
+  --color-on-secondary: #ffffff;
+  --color-background: #f6f1e9;
+  --color-surface: #fffdf9;
+  --color-text: #1c1a17;
+  --color-line: color-mix(in srgb, var(--color-text) 18%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-text) 72%, var(--color-background));
+  --radius-token: var(--radius);
+  --font-sans: var(--font-body);
+}
+
+/* Cores de apoio das pastas e blocos (fixas; o texto sobre elas é sempre escuro). "static": são usadas por variável, não por classe. */
+@theme static {
+  --color-coral: #f4a899;
+  --color-sun: #f6d36b;
+  --color-tang: #f3b365;
+  --color-sky: #9ec8f0;
+  --color-lilac: #c8b9ee;
+  --color-mint: #97d9ba;
+  --color-ink: #1c1a17;
+}
+
+@layer base {
+  :root {
+    --font-body: var(--f-body, Inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: var(--f-display, "Bricolage Grotesque"), var(--f-body, Inter), system-ui, sans-serif;
+    --radius: 0.875rem;
+  }
+  h1, h2, h3, .tile-title, .folder-title, .font-display { font-family: var(--font-display); }
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .pastel-coral { --c: var(--color-coral); }
+  .pastel-sun { --c: var(--color-sun); }
+  .pastel-tang { --c: var(--color-tang); }
+  .pastel-sky { --c: var(--color-sky); }
+  .pastel-lilac { --c: var(--color-lilac); }
+  .pastel-mint { --c: var(--color-mint); }
+  .folder-header { @apply mb-4 p-4 text-ink; background: var(--c); border-radius: 0.4rem 1.4rem 1.4rem 1.4rem; }
+  /* Bloco colorido de menu */
+  .tile {
+    @apply relative flex min-h-28 flex-col justify-between rounded-3xl p-4 text-ink;
+    background: var(--c);
+  }
+  .tile-title { font-weight: 800; font-size: 1.05rem; line-height: 1.15; }
+  .tile-text { font-size: 0.8rem; opacity: 0.78; }
+  .tile-glyph {
+    @apply grid size-9 place-items-center rounded-full font-extrabold;
+    background: rgb(255 253 249 / 0.72);
+  }
+  .tile-badge {
+    @apply absolute right-3 top-3 grid min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold;
+    height: 1.5rem; background: var(--color-ink); color: #fffdf9;
+  }
+  /* Pasta de turma ou de filho */
+  .folder { @apply relative block text-ink; height: 9.5rem; }
+  .folder-tab { @apply absolute left-0 top-0 rounded-t-xl; width: 56%; height: 1.6rem; background: var(--c); }
+  .folder-body {
+    @apply absolute inset-x-0 bottom-0 flex flex-col justify-end p-3;
+    top: 1.1rem; background: var(--c); border-radius: 0.4rem 1rem 1rem 1rem; box-shadow: 0 5px 0 rgb(28 26 23 / 0.08);
+  }
+  .folder-peek { @apply absolute rounded-t-lg; left: 0.75rem; right: 0.75rem; top: 0.4rem; height: 2.7rem; background: var(--color-surface); opacity: 0.9; transform: rotate(-2deg); }
+  .folder-peek.b { left: 1.25rem; right: 0.4rem; top: 0.15rem; opacity: 0.7; transform: rotate(2.5deg); }
+  .folder-badge {
+    @apply absolute z-10 grid place-items-center px-2 text-xs font-bold text-white;
+    right: 0.5rem; top: 0.1rem; min-width: 1.6rem; height: 1.6rem; background: #c4452f;
+    border-radius: 0.8rem 0.8rem 0.8rem 0.25rem; box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
+  }
+  .folder-title, .folder-sub { position: relative; z-index: 1; }
+  .folder-title { font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+  .folder-sub { font-size: 0.8rem; opacity: 0.75; }
+  /* Menu flutuante */
+  .savebar {
+    @apply fixed z-20 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-2.5;
+    left: max(0.75rem, env(safe-area-inset-left)); right: max(0.75rem, env(safe-area-inset-right));
+    bottom: calc(5.6rem + env(safe-area-inset-bottom)); margin-inline: auto; max-width: 34rem;
+    box-shadow: 0 8px 24px rgb(28 26 23 / 0.16);
+  }
+  .tog { @apply relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-line bg-surface px-3 text-sm font-semibold select-none; }
+  .tog input { @apply absolute opacity-0; pointer-events: none; }
+  .tog-p:has(input:checked) { background: var(--color-mint); border-color: var(--color-mint); color: var(--color-ink); }
+  .tog-a:has(input:checked) { background: var(--color-coral); border-color: var(--color-coral); color: var(--color-ink); }
+  .tog:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .rt-cell { @apply min-h-11 w-full rounded-xl border-2 border-line bg-surface px-1 text-xs font-bold text-muted; }
+  .rt-cell:disabled { opacity: 0.5; }
+  .rt-cell[data-tone='1'] { background: var(--color-mint); border-color: var(--color-mint); color: var(--color-ink); }
+  .rt-cell[data-tone='2'] { background: var(--color-sun); border-color: var(--color-sun); color: var(--color-ink); }
+  .rt-cell[data-tone='3'] { background: var(--color-tang); border-color: var(--color-tang); color: var(--color-ink); }
+  .rt-cell[data-tone='4'] { background: var(--color-coral); border-color: var(--color-coral); color: var(--color-ink); }
+  .rt-cell[data-tone='5'] { background: var(--color-sky); border-color: var(--color-sky); color: var(--color-ink); }
+  .rt-cell[data-tone='6'] { background: var(--color-lilac); border-color: var(--color-lilac); color: var(--color-ink); }
+  .dock {
+    @apply fixed z-30 flex items-center gap-1 rounded-full border border-line bg-surface p-1.5;
+    left: max(0.75rem, env(safe-area-inset-left)); right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom)); margin-inline: auto; max-width: 34rem;
+    box-shadow: 0 10px 30px rgb(28 26 23 / 0.18);
+  }
+  .dock a {
+    @apply relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full px-1 py-1.5 text-muted;
+    font-size: 0.65rem; font-weight: 600; white-space: nowrap;
+  }
+  .dock a[aria-current='page'] { @apply bg-primary text-on-primary; }
+  .dock:has(a:nth-child(5)) a { font-size: 0.58rem; letter-spacing: -0.01em; }
+  .dock svg { width: 1.25rem; height: 1.25rem; }
+  .dock-badge {
+    @apply absolute grid place-items-center rounded-full bg-[#c4452f] px-1 text-[0.6rem] font-bold text-white;
+    top: 0; right: calc(50% - 1.6rem); min-width: 1.1rem; height: 1.1rem; border: 2px solid var(--color-surface);
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-bold text-on-primary disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface px-5 font-semibold;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-token border border-line bg-background px-3 text-text;
+  }
+  .card {
+    @apply rounded-[20px] border border-line bg-surface p-4;
+  }
+  .alert {
+    @apply rounded-token border-2 border-text bg-background p-3 font-medium;
+  }
+}
+
+/* Etapa 3: balões de conversa e selos de novo */
+@layer components {
+  .bubble { @apply flex items-center gap-3 rounded-3xl p-3 text-ink; background: color-mix(in srgb, var(--c) 70%, white); }
+  .bubble:hover { background: var(--c); }
+  .bubble-avatar { @apply flex size-11 shrink-0 items-center justify-center rounded-full bg-white/70 text-lg font-extrabold; }
+  .bubble-unread { box-shadow: 0 0 0 2px var(--color-ink); }
+  .bubble-count, .new-pill { @apply rounded-full bg-ink px-2 text-xs font-bold text-white; }
+  .new-pill { @apply inline-block py-0.5; }
+  .card-new { box-shadow: inset 4px 0 0 var(--color-coral); }
+  .msg { @apply text-ink; border-radius: 1.5rem; }
+  .msg-theirs { background: color-mix(in srgb, var(--c) 75%, white); border-bottom-left-radius: .35rem; }
+  .msg-mine { background: color-mix(in srgb, var(--color-sky) 60%, white); border-bottom-right-radius: .35rem; }
+}
+
+/* Alinhamento ao protótipo: cartão de evento colorido com bloco de data */
+@layer components {
+  .ev { @apply flex items-start gap-3 rounded-[22px] p-3 text-ink; background: var(--c); }
+  .ev-date { @apply flex shrink-0 flex-col items-center rounded-2xl px-2 py-1.5 text-center; width: 3.3rem; background: rgb(255 253 249 / 0.7); }
+  .ev-date b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; line-height: 1; }
+  .ev-date span { @apply text-[0.65rem] font-semibold uppercase tracking-wider; }
+  .ev-title { font-family: var(--font-display); font-size: 1rem; font-weight: 800; line-height: 1.2; }
+  .ev .btn-ghost { background: rgb(255 253 249 / 0.7); color: var(--color-ink); border-color: transparent; }
+}
+
+@layer components {
+  /* Cartão com faixa colorida à esquerda (cor vem da classe pastel-*) */
+  .card-stripe { border-left: 8px solid var(--c, var(--color-line)); }
+}
+
+/* Título de página igual ao do protótipo (fora de camadas: vale sobre classes de tamanho das páginas) */
+main h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+
+/* Filtro em pílulas (turma, tipo…): a ativa pega a cor da classe pastel-* */
+@layer components {
+  .pill { @apply inline-flex min-h-9 items-center rounded-full border border-line bg-surface px-3 text-sm font-semibold; }
+  .pill[aria-current='page'] { background: var(--c); border-color: var(--c); color: var(--color-ink); }
+}
+
+/* "Filtros / Recolher filtros": pequeno, à direita, abaixo da busca */
+@layer components {
+  .filters > summary { @apply flex w-fit cursor-pointer list-none items-center justify-self-end rounded-full px-2 py-1 text-sm font-semibold underline; margin-left: auto; }
+  .filters > summary::-webkit-details-marker { display: none; }
+  .filters .f-open { display: none; }
+  .filters[open] .f-open { display: inline; }
+  .filters[open] .f-closed { display: none; }
+}
+
+/* Aplicativo das lojas (Capacitor): tela cheia com áreas seguras (entalhe, barra de status, barra de gestos) */
+html.native-app { -webkit-touch-callout: none; overscroll-behavior-y: none; }
+html.native-app body { padding-top: env(safe-area-inset-top); -webkit-tap-highlight-color: transparent; }
+html.native-app[data-platform='ios'] { -webkit-user-select: none; user-select: none; }
+html.native-app input, html.native-app textarea, html.native-app [contenteditable] { -webkit-user-select: text; user-select: text; }

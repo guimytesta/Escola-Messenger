@@ -1,0 +1,24 @@
+{
+  "name": "escola-messenger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test \"packages/**/*.test.ts\" \"scripts/**/*.test.mjs\" \"mobile/scripts/*.test.mjs\" tests/sw.test.ts tests/verificar.test.ts tests/parent-path.test.ts",
+    "license:check": "node scripts/check-licenses.mjs",
+    "notice": "node scripts/gen-notice.mjs",
+    "notice:check": "node scripts/gen-notice.mjs --check",
+    "typecheck": "npm run typecheck --workspace apps/web",
+    "dev": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "test:e2e": "node --test tests/e2e.test.ts",
+    "test:services": "node --test --test-concurrency=1 tests/services.test.ts tests/communication.test.ts tests/chat.test.ts tests/push.test.ts tests/attendance.test.ts tests/routine.test.ts tests/library.test.ts tests/health.test.ts tests/medication.test.ts tests/consent.test.ts tests/incident.test.ts tests/branding.test.ts tests/nav.test.ts tests/routine-table.test.ts tests/inbox.test.ts tests/audit-browse.test.ts tests/recover-access.test.ts tests/imports.test.ts tests/erasure.test.ts tests/export.test.ts tests/mail.test.ts tests/s3.test.ts tests/native-push.test.ts"
+  }
+}

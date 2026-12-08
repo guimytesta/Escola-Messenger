@@ -1,0 +1,11 @@
+node_modules
+# Gerados por "npm run school -- <escola>"
+/android
+/ios
+/www
+/assets
+/capacitor.config.json
+# Cada escola tem a própria pasta em schools/ (com chaves): só o exemplo é versionado.
+/schools/*
+!/schools/exemplo
+/schools/exemplo/google-services.json

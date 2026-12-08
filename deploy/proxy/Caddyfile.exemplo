@@ -1,0 +1,16 @@
+# Caddy: TLS automático. Subdiretório (escola.com.br/messenger) — o site da escola continua no mesmo domínio.
+# Troque escola.com.br e a porta, se mudou APP_PORT.
+escola.com.br {
+	# App em /messenger (BASE_PATH=/messenger): repassa o caminho inteiro, sem remover o prefixo.
+	handle /messenger* {
+		reverse_proxy 127.0.0.1:3000 {
+			# Tempo real (SSE): não segurar a resposta.
+			flush_interval -1
+		}
+	}
+	# O restante é o site da escola.
+	handle {
+		root * /var/www/site-da-escola
+		file_server
+	}
+}

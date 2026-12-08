@@ -1,0 +1,62 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: ci, POSTGRES_DB: escola }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: ci
+      PGDATABASE: escola
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run license:check
+      - run: npm run notice:check
+      - name: Migrations em banco limpo (duas vezes: idempotência) e testes de isolamento
+        env: { MIGRATIONS_DIR: packages/db/migrations }
+        run: |
+          sudo apt-get install -y -qq postgresql-client
+          psql -v ON_ERROR_STOP=1 -c "CREATE ROLE escola_app LOGIN PASSWORD 'ci' NOSUPERUSER NOCREATEDB NOCREATEROLE" -c "GRANT USAGE ON SCHEMA public TO escola_app"
+          sh deploy/scripts/migrate.sh
+          sh deploy/scripts/migrate.sh
+          sh packages/db/tests/isolation.sh
+      - name: Build em subdiretório
+        env: { BASE_PATH: /messenger }
+        run: npm run build
+      - name: Bootstrap, app em execução e testes de ponta a ponta
+        env:
+          SCHOOL_NAME: Escola CI
+          SCHOOL_SLUG: escola-ci
+          ADMIN_EMAIL: admin@ci.invalid
+          ADMIN_NAME: Admin CI
+          DATABASE_URL: postgres://escola_app:ci@localhost:5432/escola
+          AUTH_SECRET: ci-only-secret-0123456789abcdef0123456789abcdef
+          PUBLIC_URL: http://localhost:3000/messenger
+          E2E_BASE_URL: http://localhost:3000/messenger
+        run: |
+          export SCHOOL_ID="$(node scripts/bootstrap.ts | sed -n 's/^SCHOOL_ID=//p')"
+          cp -r apps/web/.next/static apps/web/.next/standalone/apps/web/.next/static
+          mkdir -p apps/web/.next/standalone/apps/web/public && cp -r apps/web/public/. apps/web/.next/standalone/apps/web/public/
+          # Push de ponta a ponta: chaves VAPID e um serviço de push local com certificado confiado só neste teste
+          mkdir -p /tmp/tls
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -keyout /tmp/tls/k.pem -out /tmp/tls/c.pem -days 1 -subj /CN=localhost -addext subjectAltName=DNS:localhost
+          eval "$(node -e "import('./packages/core/src/webpush.ts').then(m=>{const k=m.generateVapid('http://localhost:3000');console.log('export VAPID_PUBLIC_KEY='+k.publicKey+' VAPID_PRIVATE_KEY='+k.privateKey+' VAPID_SUBJECT='+k.subject)})")"
+          export PUSH_ALLOWED_HOSTS=localhost NODE_EXTRA_CA_CERTS=/tmp/tls/c.pem E2E_TLS_DIR=/tmp/tls
+          PORT=3000 HOSTNAME=127.0.0.1 node apps/web/.next/standalone/apps/web/server.js &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/messenger/api/health >/dev/null && break; sleep 1; done
+          export DATABASE_URL SCHOOL_ID
+          npm run test:services
+          npm run test:e2e

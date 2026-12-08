@@ -1,0 +1,11 @@
+{
+  "appName": "Escola Modelo",
+  "appId": "br.com.escolamodelo.messenger",
+  "serverUrl": "https://messenger.escolamodelo.com.br",
+  "backgroundColor": "#f6f1e9",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "iosBuild": "1",
+  "privacyPolicyUrl": "https://escolamodelo.com.br/privacidade",
+  "supportUrl": "https://escolamodelo.com.br/contato"
+}

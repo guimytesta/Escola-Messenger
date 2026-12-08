@@ -1,0 +1,29 @@
+{
+  "name": "escola-messenger-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Casco nativo (iPhone e Android) do Escola Messenger: um app por escola, abrindo o sistema da própria escola.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "school": "node scripts/school.mjs",
+    "configure": "node scripts/configure.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "10.0.0",
+    "@capacitor/android": "8.3.8",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/camera": "8.2.7",
+    "@capacitor/core": "8.3.8",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/ios": "8.3.8",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/push-notifications": "8.1.3",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.3.8"
+  }
+}
