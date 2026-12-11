@@ -95,8 +95,10 @@ const today0 = today;
 const img = async (n: string) => (await F.saveUpload(act(n), pngSmall())).id;
 const input = (o: object = {}) => ({ name: 'Amoxicilina', dose: '5 ml', schedule: '8h e 14h, com água', startDate: today0, endDate: addDays(today0, 5), ...o });
 
-test('responsável envia com receita; sem receita, sem view_health ou período inválido é recusado', { skip }, async () => {
-  await rejects(async () => H.submit(act('mae'), ids.sA!, input()), C.ValidationError, /receita/);
+test('responsável envia com receita (opcional); sem view_health ou período inválido é recusado', { skip }, async () => {
+  const semDoc = await H.submit(act('mae'), ids.sA!, input({ name: 'Sem receita' }));
+  assert.ok(semDoc);
+  await H.cancel(act('mae'), semDoc);
   await rejects(async () => H.submit(act('mae'), ids.sA!, input({ attachmentIds: [await img('mae')], endDate: addDays(today0, -1), startDate: addDays(today0, -3) })), C.ValidationError);
   await rejects(async () => H.submit(act('avo'), ids.sA!, input({ attachmentIds: [await img('avo')] })), C.ForbiddenError);
   await rejects(async () => H.submit(act('paiB'), ids.sA!, input({ attachmentIds: [await img('paiB')] })), C.ForbiddenError);

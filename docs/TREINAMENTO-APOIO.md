@@ -19,7 +19,7 @@ Complementa `TREINAMENTO.md` e `TREINAMENTO-GESTAO.md`. Três sessões curtas e 
 - *Prática:* registrar uma alergia grave; como responsável de teste, informar uma restrição e validá-la como enfermagem.
 
 ### 2. Autorização de medicamento (20 min)
-- A família envia: nome, dose, horários, período e **foto da receita** (sem a foto não envia). Na tela *Saúde*, o quadro **Medicamentos aguardando validação** lista os pedidos.
+- A família envia: nome, dose, horários, período e, se tiver, a **foto da receita ou do laudo** (opcional). Na tela *Saúde*, o quadro **Medicamentos aguardando validação** lista os pedidos.
 - Abrir o aluno › conferir a receita › **Validar** ou **Recusar** (o motivo é obrigatório e a família o vê).
 - O conteúdo **não muda** depois de enviado: se a dose mudou, a família envia **nova** autorização (a antiga se cancela).
 - *Prática:* enviar um pedido como família com foto, validar um, recusar outro com motivo e ver como a família enxerga.

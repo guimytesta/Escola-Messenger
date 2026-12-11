@@ -30,7 +30,7 @@ export function MedForm({ studentId, today }: { studentId: string; today: string
         <label className="flex flex-1 flex-col gap-1"><span className="font-medium">Início</span><input className="field" type="date" required value={v.startDate} onChange={f('startDate')} /></label>
         <label className="flex flex-1 flex-col gap-1"><span className="font-medium">Fim</span><input className="field" type="date" required value={v.endDate} onChange={f('endDate')} /></label>
       </div>
-      <div><p className="font-medium">Foto da receita ou laudo *</p><AttachmentPicker max={2} onChange={setFiles} resetSignal={reset} /></div>
+      <div><p className="font-medium">Foto da receita ou laudo (opcional)</p><AttachmentPicker max={2} onChange={setFiles} resetSignal={reset} /></div>
       {error && <p role="alert" className="font-medium">{error}</p>}
       <button className="btn self-start" disabled={pending}>{pending ? 'Enviando…' : 'Enviar autorização'}</button>
     </form>

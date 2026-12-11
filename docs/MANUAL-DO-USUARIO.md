@@ -31,7 +31,7 @@ Em cada área o botão **+ Novo …** (recado, evento, conversa, alerta, livro, 
 - **Dia do filho**: presença, rotina (alimentação, atividades, comportamento e, com permissão de saúde, sono e higiene) e livros retirados.
 - **Conversas** (balões coloridos): sala de aula (com a equipe da turma) e *Coordenação* para assuntos com a escola. Aceitam imagens.
 - **Enquetes** (autorizações e enquetes): em autorizações (passeios, uso de imagem) responda *Autorizo* ou *Não autorizo*; nas enquetes escolha uma das opções; nos dois casos dá para mudar até o prazo. Se a direção pedir a **correção** de uma resposta depois do prazo, você recebe um aviso e confirma ou não em *Autorizações*; até lá vale a resposta anterior.
-- **Saúde**: alertas (alergias, restrições) e autorização de medicamento — envie nome, dose, horários, período e a **foto da receita**; a enfermaria valida. Depois você vê as administrações.
+- **Saúde**: alertas (alergias, restrições) e autorização de medicamento — envie nome, dose, horários, período e, se tiver, a **foto da receita ou do laudo** (opcional); a enfermaria valida. Depois você vê as administrações.
 - **Ocorrências**: aparecem só quando a coordenação libera.
 
 ## Professor e auxiliar

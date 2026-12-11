@@ -508,7 +508,9 @@ test('chat em tempo real: só quem tem acesso recebe o aviso; conteúdo só pela
     assert.ok(list.includes(`ChatA ${tag}`) && !list.includes(`ChatB ${tag}`));
     assert.ok(/1 não lidos/.test(await (await page('/', cookieMae)).text()), 'contador de conversas não lidas');
     const unread = await (await fetch(`${BASE}/api/unread`, { headers: { cookie: cookieMae } })).json();
-    assert.deepEqual(unread, { conversations: 1 });
+    assert.deepEqual(unread, { conversations: 1, total: 1 });
+    const home = await (await page('/', cookieMae)).text();
+    assert.ok(home.includes('header-badge') && />Sair</.test(home), 'balão da caixa de entrada e botão Sair no topo');
   } finally {
     sMae.close(); sPai.close(); sProf.close();
     await client.query(`DELETE FROM conversations WHERE student_id IN ($1, $2)`, [stuA, stuB]);

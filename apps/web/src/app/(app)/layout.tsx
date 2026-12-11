@@ -7,6 +7,7 @@ import { menuFor } from '@/lib/nav-server.ts';
 import { BackButton } from '@/components/back-button.tsx';
 import { Dock } from '@/components/dock.tsx';
 import { LiveBridge, UnreadBadge } from './live-bridge.tsx';
+import { LogoutButton } from './logout-button.tsx';
 import { NativePushSync } from '@/components/native-push-sync.tsx';
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
@@ -22,9 +23,10 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <span className="truncate">{school.name}</span>
         </Link>
         <div className="flex shrink-0 items-center gap-2">
-          <Link href="/caixa" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lilac px-4 text-sm font-bold text-ink">
-            Caixa de entrada<UnreadBadge initial={menu.chats} extra={menu.posts + menu.others} className="rounded-full bg-[#c4452f] px-2 text-xs font-bold text-white" />
+          <Link href="/caixa" className="relative inline-flex min-h-11 items-center rounded-full bg-lilac px-4 text-sm font-bold text-ink">
+            Caixa de entrada<UnreadBadge all initial={menu.chats + menu.posts + menu.others} className="header-badge" />
           </Link>
+          <LogoutButton compact />
         </div>
       </header>
       <main className="mx-auto max-w-3xl p-4 pb-32"><BackButton />{children}</main>

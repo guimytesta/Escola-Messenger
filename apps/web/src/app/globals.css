@@ -118,6 +118,10 @@
   .dock a[aria-current='page'] { @apply bg-primary text-on-primary; }
   .dock:has(a:nth-child(5)) a { font-size: 0.58rem; letter-spacing: -0.01em; }
   .dock svg { width: 1.25rem; height: 1.25rem; }
+  .header-badge {
+    @apply absolute grid place-items-center rounded-full bg-[#c4452f] px-1 text-[0.65rem] font-bold text-white;
+    top: -0.3rem; right: -0.3rem; min-width: 1.15rem; height: 1.15rem; border: 2px solid var(--color-surface);
+  }
   .dock-badge {
     @apply absolute grid place-items-center rounded-full bg-[#c4452f] px-1 text-[0.6rem] font-bold text-white;
     top: 0; right: calc(50% - 1.6rem); min-width: 1.1rem; height: 1.1rem; border: 2px solid var(--color-surface);

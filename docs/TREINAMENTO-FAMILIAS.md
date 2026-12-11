@@ -21,7 +21,7 @@ As famílias não fazem curso: precisam de **três coisas**, nesta ordem: (1) en
 4. **Calendário (Dia a dia):** dias verdes = presente, rosados = ausente, pontinho = evento; **tocar na data** mostra a presença, o que comeu/como foi, o recado da turma e os eventos; **Adicionar ao meu calendário** coloca a reunião na sua agenda.
 5. **Comunicação:** **Recados** (o selo "Novo" some ao abrir), **Conversas** (sala de aula = turma do seu filho; **Coordenação** = assunto com a escola, com situação de atendimento) e, no alto da tela, a **Caixa de entrada** (tudo junto, no lugar do antigo botão Avisos).
 6. **Autorizações (Administrativo):** tocar **Autorizo** ou **Não autorizo**; dá para **mudar até o prazo**; depois do prazo fecha.
-7. **Saúde** (só quem tem a marca): informar alergia/restrição; enviar **autorização de medicamento com foto da receita**; a enfermagem valida e a família acompanha as doses dadas.
+7. **Saúde** (só quem tem a marca): informar alergia/restrição; enviar **autorização de medicamento (foto da receita ou laudo opcional)**; a enfermagem valida e a família acompanha as doses dadas.
 8. **Ocorrências:** só aparecem **depois que a coordenação libera**.
 
 ### Combinados e privacidade (5 min)

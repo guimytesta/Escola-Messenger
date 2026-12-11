@@ -46,7 +46,6 @@ export async function submit(actor: Actor, studentId: string, raw: MedInput): Pr
   if (!isIsoDate(raw.startDate ?? '') || !isIsoDate(raw.endDate ?? '')) errors.push('Informe as datas de início e fim.');
   else if (raw.endDate! < raw.startDate!) errors.push('O fim não pode ser antes do início.');
   else if (raw.endDate! < schoolToday()) errors.push('O período já terminou.');
-  if (countIds(raw.attachmentIds) < 1) errors.push('Anexe a foto da receita ou do laudo.');
   if (errors.length) throw new ValidationError(errors);
   return tx(async (tr) => {
     const [m] = await tr.insert(schema.medications).values({

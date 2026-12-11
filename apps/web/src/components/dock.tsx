@@ -27,7 +27,7 @@ export function Dock({ items, chats, extra = 0 }: { items: DockItem[]; chats: nu
         <Link key={i.key} href={i.href} aria-current={current === i.key ? 'page' : undefined}>
           {ICONS[i.key]}
           <span>{i.label}</span>
-          {i.chats && <UnreadBadge initial={chats} extra={extra} className="dock-badge" />}
+          {i.chats && <UnreadBadge all initial={chats + extra} className="dock-badge" />}
         </Link>
       ))}
     </nav>
